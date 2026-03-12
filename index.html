@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Tripulação do Chapéu de Palha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background-image:url("imagens/fundo.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+h1{
+    color:gold;
+    font-family:'Bangers', cursive;
+    font-size:60px;
+    letter-spacing:3px;
+    text-shadow: 2px 2px 0px black, 0px 0px 20px gold;
+    margin-bottom:10px;
+}
+
+#informativo{
+    color:white;
+    font-size:18px;
+    text-shadow:1px 1px 2px black;
+    margin-bottom:15px;
+}
+
+#pesquisa{
+    padding:10px;
+    width:300px;
+    font-size:16px;
+    border-radius:8px;
+    border:2px solid gold;
+    margin:0 auto 30px auto;
+    display:block;
+}
+
+.container-personagens{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.personagem{
+    transition:0.3s;
+    opacity:0;
+    transform:translateY(30px);
+    animation:aparecer 1s forwards;
+}
+
+@keyframes aparecer{
+    from{ opacity:0; transform:translateY(30px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.personagem:hover{
+    transform:translateY(-10px);
+    box-shadow:0px 10px 20px rgba(0,0,0,0.5);
+}
+
+.personagem img{
+    width:200px;
+    border-radius:10px;
+    border:3px solid gold;
+    transition:0.3s;
+}
+
+.personagem img:hover{
+    transform: scale(1.1);
+    box-shadow:0px 0px 20px gold;
+}
+
+.nome{
+    color:gold;
+    cursor:pointer;
+    font-family:'Bangers', cursive;
+    font-size:24px;
+    letter-spacing:1px;
+    text-shadow: 1px 1px 0px black, 0px 0px 10px gold;
+    transition:0.3s;
+}
+
+.nome:hover{
+    text-shadow:1px 1px 0px black, 0px 0px 20px gold, 0px 0px 30px gold;
+}
+
+/* Bios estilo caixinha pirata */
+.bio{
+    display:none;
+    font-size:14px;
+    background-color:rgba(255, 215, 0, 0.95); /* dourado translúcido */
+    color: black;
+    padding:15px;
+    margin-top:10px;
+    border-radius:12px;
+    border: 2px solid darkred;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+    opacity:0;
+    transform: translateY(5px);
+    transition:opacity 0.5s, transform 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.bio.show{
+    opacity:1;
+    transform: translateY(0);
+}
+
+/* efeito extra pirata ao passar o mouse */
+.bio:hover{
+    box-shadow: 0px 0px 30px gold, 0px 0px 20px darkred;
+    transform: scale(1.05) translateY(0);
+}
+</style>
+
+<script>
+function mostrarBio(id){
+    var bio = document.getElementById(id);
+    if(bio.style.display === "block"){
+        bio.classList.remove("show");
+        setTimeout(function(){ bio.style.display = "none"; },300);
+    }else{
+        bio.style.display = "block";
+        setTimeout(function(){ bio.classList.add("show"); },10);
+    }
+}
+
+function pesquisarPersonagem(){
+    var input = document.getElementById("pesquisa");
+    var filtro = input.value.toLowerCase();
+    var personagens = document.getElementsByClassName("personagem");
+    for(var i=0;i<personagens.length;i++){
+        var nome = personagens[i].getElementsByClassName("nome")[0];
+        if(nome.innerText.toLowerCase().includes(filtro)){
+            personagens[i].style.display = "inline-block";
+        }else{
+            personagens[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>Tripulação do Chapéu de Palha</h1>
+<p id="informativo">Clique no nome de cada personagem para ver uma mini biografia!</p>
+<input type="text" id="pesquisa" placeholder="Pesquisar personagem..." onkeyup="pesquisarPersonagem()">
+
+<div class="container-personagens">
+
+    <div class="personagem">
+        <img src="imagens/luffy.jpg">
+        <p class="nome" onclick="mostrarBio('luffy')">Monkey D. Luffy</p>
+        <p id="luffy" class="bio">Capitão da tripulação e sonha em se tornar o Rei dos Piratas.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/zoro.jpg">
+        <p class="nome" onclick="mostrarBio('zoro')">Roronoa Zoro</p>
+        <p id="zoro" class="bio">Espadachim do bando e usuário do estilo de três espadas.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/nami.jpg">
+        <p class="nome" onclick="mostrarBio('nami')">Nami</p>
+        <p id="nami" class="bio">Navegadora da tripulação e especialista em mapas e clima.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/usopp.jpg">
+        <p class="nome" onclick="mostrarBio('usopp')">Usopp</p>
+        <p id="usopp" class="bio">Atirador do bando conhecido por suas histórias exageradas.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/sanji.jpg">
+        <p class="nome" onclick="mostrarBio('sanji')">Sanji</p>
+        <p id="sanji" class="bio">Cozinheiro do bando que luta usando apenas as pernas.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/chopper.jpg">
+        <p class="nome" onclick="mostrarBio('chopper')">Tony Tony Chopper</p>
+        <p id="chopper" class="bio">Médico da tripulação e uma rena que comeu a Hito Hito no Mi.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/robin.jpg">
+        <p class="nome" onclick="mostrarBio('robin')">Nico Robin</p>
+        <p id="robin" class="bio">Arqueóloga do bando que pode criar partes do corpo graças à Hana Hana no Mi.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/franky.jpg">
+        <p class="nome" onclick="mostrarBio('franky')">Franky</p>
+        <p id="franky" class="bio">Carpinteiro do navio Thousand Sunny e um poderoso ciborgue.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/brook.jpg">
+        <p class="nome" onclick="mostrarBio('brook')">Brook</p>
+        <p id="brook" class="bio">Músico da tripulação e um esqueleto vivo graças à Yomi Yomi no Mi.</p>
+    </div>
+
+    <div class="personagem">
+        <img src="imagens/jinbei.jpg">
+        <p class="nome" onclick="mostrarBio('jinbe')">Jinbe</p>
+        <p id="jinbe" class="bio">Timoneiro do bando e especialista em Karate dos Homens-Peixe.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
